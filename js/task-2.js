@@ -1,6 +1,5 @@
 'use strict';
 const gallery = document.querySelector('.gallery');
-console.log(gallery);
 const images = [
   {
     url: 'https://images.pexels.com/photos/140134/pexels-photo-140134.jpeg?dpr=2&h=750&w=1260',
@@ -27,14 +26,16 @@ const images = [
     alt: 'Lighthouse Coast Sea',
   },
 ];
-
+const items = [];
 for (const image of images) {
   const li = document.createElement('li');
   const img = document.createElement('img');
-  li.append(img);
+
   img.src = image.url;
   img.alt = image.alt;
-  gallery.append(li);
-  console.log(img);
-  
+
+  li.append(img);
+  items.push(li);
 }
+
+gallery.append(...items);
